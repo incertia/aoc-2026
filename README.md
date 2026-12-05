@@ -22,3 +22,18 @@ can do some histogram shenanigans to not incur `O(n log(n))` but whatever the
 input is small. To do this, we can promote `0` to `6` in the offset mapping and
 this does not change anything in part A. Then a reverse sort and running part A
 again yields the answer.
+
+## 3
+
+Build a set of points, and for every pair of distinct points check if the
+oriented square exists. This ends up overcounting by a factor of 4 by checking
+the following squares.
+
+```
+A ---- B      C ---- A      D ---- C      B ---- D
+|      |      |      |      |      |      |      |
+|      |      |      |      |      |      |      |
+C ---- D      D ---- B      B ---- A      A ---- C
+```
+
+Filter by axis alignment for part A and don't for part B.
