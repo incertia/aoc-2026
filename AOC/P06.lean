@@ -49,8 +49,23 @@ private def distances
 
   return ds
 
+structure CoordCache where
+  l : Nat
+  da : Std.HashMap Nat Nat
+  db : Std.HashMap Nat Nat
+  deriving Inhabited
+
+namespace CoordCache
+private def lookup (c : CoordCache) (n : Nat) : Int × Int :=
+  let da := c.da[n]!
+  let db := c.db[n]!
+  let x := (da + c.l - db) / 2
+  let y := da - x
+  (x, y)
+end CoordCache
+
 private def coordinates
-    (g : Graph) : Std.HashMap Nat (Int × Int) := Id.run do
+    (g : Graph) : CoordCache := Id.run do
   let #[a, p, q, _] := g.iter.filter (·.2.size == 2)
     |>.map (·.1)
     |>.toArray | unreachable!
@@ -60,12 +75,7 @@ private def coordinates
   let db := g.distances b
   let l := da[b]!
 
-  let mut result := Std.HashMap.emptyWithCapacity g.size
-  for (v, d) in da do
-    let x := (d + l - db[v]!) / 2
-    let y := d - x
-    result := result.insert v (↑x, ↑y)
-  return result
+  return ⟨l, da, db⟩
 end Graph
 
 local instance [Add α] [Add β] : Add (α × β) where
@@ -131,12 +141,12 @@ def solveB (input : String) : String := Id.run do
   let coords := g.coordinates
   let o12 : Int × Int := (29, 59) - (47, 30)
   let o13 : Int × Int := (56, 35) - (47, 30)
-  let a12 := coords[2]! - coords[1]!
-  let a13 := coords[3]! - coords[1]!
+  let a12 := coords.lookup 2 - coords.lookup 1
+  let a13 := coords.lookup 3 - coords.lookup 1
   let t := find_orientation (a12, a13) (o12, o13) |>.get!
   let transform p := t.apply p
-  let offset := ↑(47, 30) - transform coords[1]!
-  let desired := transform coords[2026]! + offset
+  let offset := ↑(47, 30) - transform (coords.lookup 1)
+  let desired := transform (coords.lookup 2026) + offset
   s!"{desired.1},{desired.2}"
 
 end P06
