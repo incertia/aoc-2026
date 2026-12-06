@@ -58,3 +58,12 @@ base first so you want `Nat.toDigits 8 num` to translate `num` to octal (I spent
 40 minutes trying to debug this, oops). It turns out that the optimization to
 only explore new values is unnecessary, the code runs plenty fast without it
 (measure by using `explore cmds reachable {}`).
+
+## 6
+
+For part A, we just keep removing the outer vertices until we are left with one,
+which is the center.
+
+For part B, it turns out running BFS x2 is enough to determine a coordinate
+system. We play around with which points to use as anchors until we obtain the
+correct orientation.
