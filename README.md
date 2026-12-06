@@ -50,3 +50,11 @@ distances between unequal characters are also invalid, to further pre-filter the
 search space. i.e. if we have the string `012345612345`, because `0 != 6`, the
 distances 1, 2, 3, 6 would all be invalid since they necessarily place `0` and
 `6` into the same group. This is a bit too involved to implement succinctly.
+
+## 5
+
+Pretty self explanatory, but don't get fooled by `Nat.toDigits` it takes the
+base first so you want `Nat.toDigits 8 num` to translate `num` to octal (I spent
+40 minutes trying to debug this, oops). It turns out that the optimization to
+only explore new values is unnecessary, the code runs plenty fast without it
+(measure by using `explore cmds reachable {}`).
