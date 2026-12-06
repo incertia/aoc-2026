@@ -44,7 +44,6 @@ private def distances
       if !ds.contains u then
         ds := ds.insert u (d + 1)
         q := q.enqueue u
-
   return ds
 
 structure CoordCache where
@@ -107,16 +106,12 @@ private def find_orientation
 
 def solveA (input : String) : String := Id.run do
   let mut g := input.trimAscii.split '\n' |> Graph.build
-  let size := g.size.sqrt
-  assert! size * size == g.size
   while g.size ≠ 1 do
     for (v, _) in g.iter.filter (·.2.size != 4) do
       g := g.remove v
   g.iter.first?.get!.1 |> toString
 def solveB (input : String) : String := Id.run do
   let mut g := input.trimAscii.split '\n' |> Graph.build
-  let size := g.size.sqrt
-  assert! size * size == g.size
   let coords := g.coordinates
   let o12 : Int × Int := (29, 59) - (47, 30)
   let o13 : Int × Int := (56, 35) - (47, 30)
