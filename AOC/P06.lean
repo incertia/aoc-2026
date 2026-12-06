@@ -89,21 +89,6 @@ structure D4 where
   deriving Repr, BEq, DecidableEq, Hashable, Inhabited
 
 namespace D4
-private def identity : D4 := ⟨0, false⟩
-private def rotate : D4 := ⟨1, false⟩
-private def reflect : D4 := ⟨0, true⟩
-
-instance : Mul D4 where
-  mul a b :=
-    ⟨a.rot + (if a.refl then -b.rot else b.rot),
-     a.refl ^^ b.refl⟩
-
-instance : OfNat D4 1 where
-  ofNat := identity
-
-private def inv (a : D4) : D4 :=
-  ⟨if a.refl then a.rot else -a.rot, a.refl⟩
-
 private def apply (a : D4) (p : Int × Int) : Int × Int :=
   let (x, y) := p
   let y := if a.refl then -y else y
