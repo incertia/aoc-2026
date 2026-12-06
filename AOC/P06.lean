@@ -123,9 +123,8 @@ def solveB (input : String) : String := Id.run do
   let a12 := coords.lookup 2 - coords.lookup 1
   let a13 := coords.lookup 3 - coords.lookup 1
   let t := find_orientation (a12, a13) (o12, o13) |>.get!
-  let transform p := t.apply p
-  let offset := ↑(47, 30) - transform (coords.lookup 1)
-  let desired := transform (coords.lookup 2026) + offset
+  let offset := ↑(47, 30) - t.apply (coords.lookup 1)
+  let desired := t.apply (coords.lookup 2026) + offset
   s!"{desired.1},{desired.2}"
 
 end P06
