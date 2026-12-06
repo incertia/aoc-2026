@@ -33,7 +33,8 @@ private def build {α}
       g := insert g a b.toNat!
   return g
 
-private def distances (g : Graph) (n : Nat) : Std.HashMap Nat Nat := Id.run do
+private def distances
+    (g : Graph) (n : Nat) : Std.HashMap Nat Nat := Id.run do
   let mut ds := {(n, 0)}
   let mut q : Std.Queue Nat := ∅
   q := q.enqueue n
@@ -49,8 +50,9 @@ private def distances (g : Graph) (n : Nat) : Std.HashMap Nat Nat := Id.run do
 
   return ds
 
-private def coordinates (g : Graph) : Std.HashMap Nat (Int × Int) := Id.run do
-  let #[p, a, q, _] := g.iter.filter (·.2.size == 2)
+private def coordinates
+    (g : Graph) : Std.HashMap Nat (Int × Int) := Id.run do
+  let #[a, p, q, _] := g.iter.filter (·.2.size == 2)
     |>.map (·.1)
     |>.toArray | unreachable!
 
@@ -72,6 +74,49 @@ local instance [Add α] [Add β] : Add (α × β) where
 local instance [Sub α] [Sub β] : Sub (α × β) where
   sub a b := (a.1 - b.1, a.2 - b.2)
 
+structure D4 where
+  rot : Fin 4
+  refl : Bool
+  deriving Repr, BEq, DecidableEq, Hashable, Inhabited
+
+namespace D4
+private def identity : D4 := ⟨0, false⟩
+private def rotate : D4 := ⟨1, false⟩
+private def reflect : D4 := ⟨0, true⟩
+
+instance : Mul D4 where
+  mul a b :=
+    ⟨a.rot + (if a.refl then -b.rot else b.rot),
+     a.refl ^^ b.refl⟩
+
+instance : OfNat D4 1 where
+  ofNat := identity
+
+private def inv (a : D4) : D4 :=
+  ⟨if a.refl then a.rot else -a.rot, a.refl⟩
+
+private def apply (a : D4) (p : Int × Int) : Int × Int :=
+  let (x, y) := p
+  let y := if a.refl then -y else y
+  match a.rot.val with
+  | 0 => (x, y)
+  | 1 => (-y, x)
+  | 2 => (-x, -y)
+  | 3 => (y, -x)
+  | _ => unreachable!
+end D4
+
+private def find_orientation
+    (a b : (Int × Int) × (Int × Int)) : Option D4 := Id.run do
+  let (a₀, a₁) := a
+  let (b₀, b₁) := b
+  for refl in [false, true] do
+    for rot in List.finRange 4 do
+      let t : D4 := ⟨rot, refl⟩
+      if t.apply a₀ == b₀ && t.apply a₁ == b₁ then
+        return some t
+  return none
+
 def solveA (input : String) : String := Id.run do
   let mut g := input.trimAscii.split '\n' |> Graph.build
   let size := g.size.sqrt
@@ -89,9 +134,10 @@ def solveB (input : String) : String := Id.run do
   let o13 : Int × Int := (56, 35) - (47, 30)
   let a12 := coords[2]! - coords[1]!
   let a13 := coords[3]! - coords[1]!
-  dbg_trace s!"{[o12, o13, a12, a13]}"
-  let offset := ↑(47, 30) - coords[1]!
-  let desired := coords[2026]! + offset
-  desired |> toString
+  let t := find_orientation (a12, a13) (o12, o13) |>.get!
+  let transform p := t.apply (p - (47, 30)) + (47, 30)
+  let offset := ↑(47, 30) - transform coords[1]!
+  let desired := transform coords[2026]! + offset
+  s!"{desired.1},{desired.2}"
 
 end P06

@@ -65,5 +65,6 @@ For part A, we just keep removing the outer vertices until we are left with one,
 which is the center.
 
 For part B, it turns out running BFS x2 is enough to determine a coordinate
-system. We play around with which points to use as anchors until we obtain the
-correct orientation.
+system. We brute force the required `D4` transform to correctly reorient our
+randomized (`HashMet`/`HashSet` dependent ordering) and use the transformed
+coords to find the answer.
