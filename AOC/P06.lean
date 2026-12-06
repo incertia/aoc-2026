@@ -87,12 +87,7 @@ namespace D4
 private def apply (a : D4) (p : Int × Int) : Int × Int :=
   let (x, y) := p
   let y := if a.refl then -y else y
-  match a.rot.val with
-  | 0 => (x, y)
-  | 1 => (-y, x)
-  | 2 => (-x, -y)
-  | 3 => (y, -x)
-  | _ => unreachable!
+  Nat.repeat (fun (x, y) => (-y, x)) a.rot.val (x, y)
 end D4
 
 private def find_orientation
