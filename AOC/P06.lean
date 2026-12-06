@@ -21,9 +21,9 @@ private def remove (g : Graph) (x : Nat) : Graph := Id.run do
   return g
 
 private def build {α}
-  [Std.Iterator α Id String.Slice]
-  [Std.IteratorLoop α Id Id]
-  (lines : Std.Iter (α := α) String.Slice) : Graph := Id.run do
+    [Std.Iterator α Id String.Slice]
+    [Std.IteratorLoop α Id Id]
+    (lines : Std.Iter (α := α) String.Slice) : Graph := Id.run do
   let mut g := Std.HashMap.emptyWithCapacity
   for line in lines do
     let a := (line.takeWhile (· != '-')).toNat!
