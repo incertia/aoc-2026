@@ -134,7 +134,7 @@ def solveB (input : String) : String := Id.run do
   let a12 := coords[2]! - coords[1]!
   let a13 := coords[3]! - coords[1]!
   let t := find_orientation (a12, a13) (o12, o13) |>.get!
-  let transform p := t.apply (p - (47, 30)) + (47, 30)
+  let transform p := t.apply p
   let offset := ↑(47, 30) - transform coords[1]!
   let desired := transform coords[2026]! + offset
   s!"{desired.1},{desired.2}"
