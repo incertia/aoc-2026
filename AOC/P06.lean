@@ -35,9 +35,7 @@ private def build {α}
 private def distances
     (g : Graph) (n : Nat) : Std.HashMap Nat Nat := Id.run do
   let mut ds := {(n, 0)}
-  let mut q : Std.Queue Nat := ∅
-  q := q.enqueue n
-
+  let mut q : Std.Queue Nat := Std.Queue.empty.enqueue n
   while !q.isEmpty do
     let (v, rest) := q.dequeue?.get!
     q := rest
@@ -69,12 +67,10 @@ private def coordinates
   let #[a, p, q, _] := g.iter.filter (·.2.size == 2)
     |>.map (·.1)
     |>.toArray | unreachable!
-
   let da := g.distances a
   let b := if da[p]! ≤ da[q]! then p else q
   let db := g.distances b
   let l := da[b]!
-
   return ⟨l, da, db⟩
 end Graph
 
@@ -102,12 +98,10 @@ end D4
 
 private def find_orientation
     (a b : (Int × Int) × (Int × Int)) : Option D4 := Id.run do
-  let (a₀, a₁) := a
-  let (b₀, b₁) := b
   for refl in [false, true] do
     for rot in List.finRange 4 do
       let t : D4 := ⟨rot, refl⟩
-      if t.apply a₀ == b₀ && t.apply a₁ == b₁ then
+      if Prod.map t.apply t.apply a == b then
         return some t
   return none
 
