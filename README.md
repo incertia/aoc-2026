@@ -37,3 +37,16 @@ C ---- D      D ---- B      B ---- A      A ---- C
 ```
 
 Filter by axis alignment for part A and don't for part B.
+
+## 4
+
+For each `n`, we iterate the string in residue classes mod `n` and determine if
+we obtain a satisfactory grouping. We can improve the performance by short
+circuiting when reordering the input, without explicitly constructing each
+group. Additionally, residue classes with 1 character can never cause conflicts.
+
+There are some additional gains to be made by noticing that divisors of
+distances between unequal characters are also invalid, to further pre-filter the
+search space. i.e. if we have the string `012345612345`, because `0 != 6`, the
+distances 1, 2, 3, 6 would all be invalid since they necessarily place `0` and
+`6` into the same group. This is a bit too involved to implement succinctly.
