@@ -111,8 +111,7 @@ def solveA (input : String) : String := Id.run do
       g := g.remove v
   g.iter.first?.get!.1 |> toString
 def solveB (input : String) : String := Id.run do
-  let mut g := input.trimAscii.split '\n' |> Graph.build
-  let coords := g.coordinates
+  let coords := input.trimAscii.split '\n' |> Graph.build |>.coordinates
   let o12 : Int × Int := (29, 59) - (47, 30)
   let o13 : Int × Int := (56, 35) - (47, 30)
   let a12 := coords.lookup 2 - coords.lookup 1
