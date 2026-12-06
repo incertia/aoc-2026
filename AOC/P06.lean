@@ -9,8 +9,8 @@ private abbrev Graph := Std.HashMap Nat (Std.HashSet Nat)
 namespace Graph
 private def insert (g : Graph) (x y : Nat) : Graph := Id.run do
   g
-  |>.alter x (fun s => some $ s.getD {} |>.insert y)
-  |>.alter y (fun s => some $ s.getD {} |>.insert x)
+  |>.alter x (some $ ·.getD {} |>.insert y)
+  |>.alter y (some $ ·.getD {} |>.insert x)
 
 private def remove (g : Graph) (x : Nat) : Graph := Id.run do
   let mut g := g
