@@ -5,7 +5,6 @@ import Init.Data.Queue
 namespace P06
 
 private abbrev Graph := Std.HashMap Nat (Std.HashSet Nat)
-private abbrev Plot := Std.HashMap (Int × Int) Nat
 
 namespace Graph
 private def insert (g : Graph) (x y : Nat) : Graph := Id.run do
