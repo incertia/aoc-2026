@@ -137,3 +137,10 @@ private def KnownMap.reduce
 ```
 
 Interestingly enough my input never triggered stage 2 or stage 3.
+
+## 08
+
+Why is this problem so much easier than day 6 or 7? 1 + 2 + 3 + ... obviously
+leads to triangular numbers and the goal is to find the original source of the
+`n`th character because part B is obviously going to look far into the future
+with a setup this simple.
