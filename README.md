@@ -68,3 +68,72 @@ For part B, it turns out running BFS x2 is enough to determine a coordinate
 system. We brute force the required `D4` transform to correctly reorient our
 randomized (`HashMet`/`HashSet` dependent ordering) and use the transformed
 coords to find the answer.
+
+## 7
+
+What an absolute garbage problem. It is clear that the quality of Advent of Code
+has gone down. Just plug everything into Z3 or roll your own Gauss-Jordan. At
+least part A was initially somewhat ok by repeated inference.
+
+```lean
+private def KnownMap.reduce
+    (km : KnownMap) (m : Map) :
+    Bool × KnownMap := Id.run do
+  let matcher1 (a : String.Slice × Location) :=
+    if km.contains a.1 then none
+    else match a with
+    | (_, .exact _) => none
+    | (s, .offset x v) => km[x]?.map (· + v) |>.map (s, ·)
+    | (s, .between (x, y)) => do
+      let x ← km[x]?
+      let y ← km[y]?
+      let z := x + y
+      (s, (z.1 / 2, z.2 / 2))
+  let matcher2 (a : String.Slice × Location) :=
+    match a with
+    | (_, .exact _) => none
+    | (s, .offset x v) =>
+      -- matcher 1 derived s from x
+      -- matcher 2 derives x from s
+      -- x + v = s
+      if km.contains x then none
+      else km[s]?.map (· - v) |>.map (x, ·)
+    | (s, .between (x, y)) =>
+      -- matcher 1 derived s from x and y
+      -- matcher 2 will derive x from s and y
+      if km.contains x then none
+      else do
+        let s ← km[s]?
+        let y ← km[y]?
+        some (x, s + s - y)
+  let matcher3 (a : String.Slice × Location) :=
+    match a with
+    | (_, .exact _) => none
+    | (_, .offset _ _) => none
+    | (s, .between (x, y)) =>
+      -- matcher 1 derived s from x and y
+      -- matcher 2 derived x from s and y
+      -- matcher 3 derives y from s and x
+      if km.contains y then none
+      else do
+        let s ← km[s]?
+        let x ← km[x]?
+        some (y, s + s - x)
+  let stage1 := m.iter.filterMap matcher1
+  let stage2 := m.iter.filterMap matcher2
+  let stage3 := m.iter.filterMap matcher3
+  let mut modified := false
+  let mut km := km
+  for new in stage1 do
+    km := km.insert new.1 new.2
+    modified := true
+  for new in stage2 do
+    km := km.insert new.1 new.2
+    modified := true
+  for new in stage3 do
+    km := km.insert new.1 new.2
+    modified := true
+  (modified, km)
+```
+
+Interestingly enough my input never triggered stage 2 or stage 3.
