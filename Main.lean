@@ -1,6 +1,6 @@
 import AOC
 
 def main : IO Unit := do
-  let input ← IO.FS.readFile "input/09.txt"
-  IO.println $ P09.solveA input
-  IO.println $ P09.solveB input
+  let input ← IO.FS.readFile "input/10.txt"
+  IO.println $ P10.solveA input
+  IO.println $ P10.solveB input

@@ -7,3 +7,4 @@ import AOC.P06
 import AOC.P07
 import AOC.P08
 import AOC.P09
+import AOC.P10

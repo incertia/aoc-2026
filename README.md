@@ -154,3 +154,9 @@ closed circuit implies the board's DSU contains one set containing all the
 traces. We then implement a standard backtracking solver. We first deduce all
 forced positions, and then search the trace with the least possible options to
 not blow up the recursion factor.
+
+## 10
+
+Very simple. Just use BFS and A\*. It is clear that the maximum single-actor
+distance is consistent and thus admissible as a heuristic, so A\* will not
+return the wrong answer.
