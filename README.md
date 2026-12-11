@@ -144,3 +144,13 @@ Why is this problem so much easier than day 6 or 7? 1 + 2 + 3 + ... obviously
 leads to triangular numbers and the goal is to find the original source of the
 `n`th character because part B is obviously going to look far into the future
 with a setup this simple.
+
+## 09
+
+Part A is relatively simple. Follow the duduction directions from the problem.
+Part B is a DSU (disjoint set union) knowledge check. A DSU is a collection of
+uptrees that we can use to represent the circuit segments. In particular, a
+closed circuit implies the board's DSU contains one set containing all the
+traces. We then implement a standard backtracking solver. We first deduce all
+forced positions, and then search the trace with the least possible options to
+not blow up the recursion factor.
