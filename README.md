@@ -168,7 +168,7 @@ intervals so large amounts of consecutive numbers are compressed, but we should
 be careful because there are adversarial inputs (sadly not tested).
 
 ```python
-n = 1000 # ADUST THIS
+n = 1000 # ADJUST THIS
 target = 2026
 
 for i in reversed(range(n)):
