@@ -160,3 +160,26 @@ not blow up the recursion factor.
 Very simple. Just use BFS and A\*. It is clear that the maximum single-actor
 distance is consistent and thus admissible as a heuristic, so A\* will not
 return the wrong answer.
+
+## 11
+
+Incredibly easy. Because the numbers are large we should represent preimages as
+intervals so large amounts of consecutive numbers are compressed, but we should
+be careful because there are adversarial inputs (sadly not tested).
+
+```python
+n = 1000 # ADUST THIS
+target = 2026
+
+for i in reversed(range(n)):
+    d = 2 ** (i + 1)
+    k = target - d + 2
+    print(f"acc = acc + {d} if acc < {k}")
+```
+
+The example above produces `2^1000` valid initial values in `2^1000` disjoint
+intervals.
+
+Because of that, we compress the interval information into an AVL type
+`RangeTree`. This solution is much harder to come up with than the naive
+interval joining of preimages.
